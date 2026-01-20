@@ -1,0 +1,58 @@
+plugins {
+    id 'java'
+}
+
+group = 'pl.epsi'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+    mavenLocal()
+    //maven { url "https://jitpack.io" }
+}
+
+ext {
+    lwjglVersion = project.findProperty("lwjglVersion") ?: "3.3.6"
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    implementation 'com.github.tolek-tpr:GLWrapper:1.0.11'
+    implementation "io.github.spair:imgui-java-app:1.90.0"
+    implementation 'org.beanshell:bsh:2.0b5'
+
+    runtimeOnly "org.lwjgl:lwjgl:$lwjglVersion:natives-windows"
+    runtimeOnly "org.lwjgl:lwjgl:$lwjglVersion:natives-linux"
+    runtimeOnly "org.lwjgl:lwjgl:$lwjglVersion:natives-macos"
+
+    runtimeOnly "org.lwjgl:lwjgl-assimp:$lwjglVersion:natives-windows"
+    runtimeOnly "org.lwjgl:lwjgl-assimp:$lwjglVersion:natives-linux"
+    runtimeOnly "org.lwjgl:lwjgl-assimp:$lwjglVersion:natives-macos"
+
+    runtimeOnly "org.lwjgl:lwjgl-glfw:$lwjglVersion:natives-windows"
+    runtimeOnly "org.lwjgl:lwjgl-glfw:$lwjglVersion:natives-linux"
+    runtimeOnly "org.lwjgl:lwjgl-glfw:$lwjglVersion:natives-macos"
+
+    runtimeOnly "org.lwjgl:lwjgl-nfd:$lwjglVersion:natives-windows"
+    runtimeOnly "org.lwjgl:lwjgl-nfd:$lwjglVersion:natives-linux"
+    runtimeOnly "org.lwjgl:lwjgl-nfd:$lwjglVersion:natives-macos"
+
+    runtimeOnly "org.lwjgl:lwjgl-openal:$lwjglVersion:natives-windows"
+    runtimeOnly "org.lwjgl:lwjgl-openal:$lwjglVersion:natives-linux"
+    runtimeOnly "org.lwjgl:lwjgl-openal:$lwjglVersion:natives-macos"
+
+    runtimeOnly "org.lwjgl:lwjgl-opengl:$lwjglVersion:natives-windows"
+    runtimeOnly "org.lwjgl:lwjgl-opengl:$lwjglVersion:natives-linux"
+    runtimeOnly "org.lwjgl:lwjgl-opengl:$lwjglVersion:natives-macos"
+
+    runtimeOnly "org.lwjgl:lwjgl-stb:$lwjglVersion:natives-windows"
+    runtimeOnly "org.lwjgl:lwjgl-stb:$lwjglVersion:natives-linux"
+    runtimeOnly "org.lwjgl:lwjgl-stb:$lwjglVersion:natives-macos"
+}
+
+test {
+    useJUnitPlatform()
+}
